@@ -17,8 +17,8 @@ const createAdminAccount = async () => {
     console.log('Successfully connected to MongoDB Atlas...');
 
     // --- Set your desired admin credentials here ---
-    const adminEmail = 'pid@gmail.com';
-    const adminPassword = 'Pid@12345';
+    const adminEmail = 'chandraneel230@gmail.com';
+    const adminPassword = 'chandraneel230';
     // ---------------------------------------------
 
     const existingAdmin = await User.findOne({ email: adminEmail });

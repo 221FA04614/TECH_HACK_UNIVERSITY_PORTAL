@@ -25,7 +25,16 @@ const createUser = async (req, res) => {
       return res.status(400).json({ message: 'User with this email already exists' });
     }
 
-    const user = new User({ name, email, password, role, department, studentId, professorId });
+    // Build the user data object conditionally to avoid saving empty strings
+    const userData = { name, email, password, role, department };
+    if (role === 'student' && studentId) {
+      userData.studentId = studentId;
+    }
+    if (role === 'professor' && professorId) {
+      userData.professorId = professorId;
+    }
+
+    const user = new User(userData);
     await user.save();
 
     res.status(201).json({
@@ -38,6 +47,10 @@ const createUser = async (req, res) => {
       }
     });
   } catch (error) {
+    // This will catch other validation errors, like a duplicate studentId
+    if (error.code === 11000) {
+        return res.status(400).json({ message: 'A user with that ID already exists.' });
+    }
     console.error(error);
     res.status(500).json({ message: 'Server error' });
   }
